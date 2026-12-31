@@ -36,4 +36,14 @@ public class ProductController {
         return productService.createProduct(request);
     }
 
+    @PutMapping("/{id}")
+    public void updateProduct(@PathVariable int id, @RequestBody ProductRequest request ){
+        productService.updateProduct(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    public void delete(@PathVariable int id){
+        productService.deleteProduct(id);
+    }
+
 }

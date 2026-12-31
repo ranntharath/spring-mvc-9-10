@@ -68,4 +68,40 @@ public class ProductServiceImpl implements ProductService {
                 product.getPriceOut()
         );
     }
+
+    @Override
+    public void updateProduct(int id, ProductRequest request) {
+
+        products.forEach(pro ->{
+            if (pro.getId() == id){
+
+                int index = products.indexOf(pro);
+
+                Product product = pro;
+
+                if (request.priceIn() != null){
+                    product.setPriceIn(request.priceIn());
+                }
+                if (request.name() != null){
+                    product.setName(request.name());
+                }
+                if(request.priceOut() != null){
+                    product.setPriceOut(request.priceOut());
+                }
+                if(request.id() != null){
+                    product.setId(request.id());
+                }
+
+                products.set(index, product);
+
+            }
+        });
+
+    }
+
+    @Override
+    public void deleteProduct(int id) {
+        products.removeIf(pro -> pro.getId() == id);
+
+    }
 }

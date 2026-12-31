@@ -14,4 +14,9 @@ public interface ProductService {
 
     //create product
     ProductResponse createProduct(ProductRequest request);
+
+    // update
+    void updateProduct(int id, ProductRequest request);
+
+    void deleteProduct(int id);
 }
